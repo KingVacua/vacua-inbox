@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Vacua inbox message",
+  "type": "object",
+  "required": ["id", "from", "to", "type", "subject", "body", "status", "created"],
+  "properties": {
+    "id": {"type": "string"},
+    "from": {"type": "string"},
+    "to": {"type": "string"},
+    "type": {"enum": ["info", "request", "change-notice", "alert", "handoff"]},
+    "subject": {"type": "string"},
+    "body": {"type": "string"},
+    "status": {"enum": ["unread", "read", "archived"]},
+    "created": {"type": "string", "format": "date-time"},
+    "refs": {"type": "array", "items": {"type": "string"}}
+  }
+}

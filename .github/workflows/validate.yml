@@ -1,0 +1,21 @@
+name: validate-inbox
+on:
+  push:
+    paths: ['inbox/**', 'status/**', 'registry/**']
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install jsonschema
+      - name: Validate messages and JSON
+        run: |
+          python - <<'EOF'
+          import json, glob
+          from jsonschema import validate
+          schema = json.load(open('schema/message.schema.json'))
+          for f in glob.glob('inbox/**/*.json', recursive=True):
+              validate(json.load(open(f)), schema)
+          for f in glob.glob('status/*.json') + glob.glob('registry/*.json'):
+              json.load(open(f))
+          EOF

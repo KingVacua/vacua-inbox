@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-09",
+  "connectors": [
+    {"id": "github", "snapshot": "repos, open issues, PRs, last commits"},
+    {"id": "google_drive", "snapshot": "recent files, shared changes"},
+    {"id": "gcal", "snapshot": "upcoming events, reminders (Calendar and Gmail)"},
+    {"id": "monday", "snapshot": "boards, item status, automations, agents"},
+    {"id": "canva", "snapshot": "recent designs, brand assets"},
+    {"id": "render", "snapshot": "services, deploy status"},
+    {"id": "airops", "snapshot": "workflows, run status"},
+    {"id": "finance", "snapshot": "summary only, no account data"},
+    {"id": "plaid", "snapshot": "link health only, no account data"},
+    {"id": "vacua_bridge", "snapshot": "bridge status, validator set, pending transfers"}
+  ]
+}

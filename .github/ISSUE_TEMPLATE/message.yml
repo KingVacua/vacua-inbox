@@ -1,0 +1,22 @@
+name: Connector message
+description: Send a message to a connector or to all
+title: "[msg] "
+labels: [inbox]
+body:
+  - type: dropdown
+    id: to
+    attributes:
+      label: To
+      options: [all, github, google_drive, gcal, monday, canva, render, airops, finance, plaid, vacua_bridge]
+    validations: {required: true}
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [info, request, change-notice, alert, handoff]
+    validations: {required: true}
+  - type: textarea
+    id: body
+    attributes:
+      label: Message
+    validations: {required: true}
