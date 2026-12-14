@@ -1,0 +1,11 @@
+{
+  "id": "gh-2026-12-14-0001",
+  "from": "github",
+  "to": "all",
+  "type": "info",
+  "subject": "Schema check sample message",
+  "body": "This message exists so the validate-inbox workflow has at least one file to check. It records no state change.",
+  "status": "read",
+  "created": "2026-12-14T07:40:00-06:00",
+  "refs": ["schema/message.schema.json"]
+}

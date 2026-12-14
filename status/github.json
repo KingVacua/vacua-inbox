@@ -1,12 +1,14 @@
 {
   "connector": "github",
-  "snapshot_at": "2026-12-09T02:00:00-06:00",
+  "snapshot_at": "2026-12-14T07:40:00-06:00",
   "account": "KingVacua",
-  "private_repos": 16,
+  "public_repos": 16,
+  "private_repos": 0,
   "latest_activity": [
-    {"repo": "vacua-inbox", "note": "created 2026-12-09"},
-    {"repo": "vacua-prompt-library", "note": "updated 2026-12-08, 1 open issue"},
-    {"repo": "StepOne", "note": "created 2026-12-05"}
+    {"repo": "vacua-inbox", "note": "snapshot for 2026-12-14"},
+    {"repo": "Helios", "note": "1 open pull request (#4)"},
+    {"repo": "vacua-prompt-library", "note": "1 open issue (#1)"}
   ],
-  "open_issues": {"VacuaInterval": 5, "Helios": 1, "vacua-prompt-library": 1}
+  "open_pull_requests": {"VacuaInterval": 3, "Helios": 1},
+  "open_issues": {"VacuaInterval": 2, "vacua-prompt-library": 1}
 }
