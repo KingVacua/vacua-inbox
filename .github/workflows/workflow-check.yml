@@ -1,4 +1,6 @@
 name: workflow-check
+# Probe change: this comment is the only change in this commit. It exists to
+# prove that a pull request touching only a workflow file starts this job.
 on:
   pull_request:
     paths: ['.github/workflows/**']
