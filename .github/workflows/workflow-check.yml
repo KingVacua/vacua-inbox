@@ -2,10 +2,13 @@ name: workflow-check
 on:
   pull_request:
     paths: ['.github/workflows/**']
+  push:
+    branches: [main]
+    paths: ['.github/workflows/**']
 permissions:
   contents: read
 concurrency:
-  group: workflow-check-${{ github.event.pull_request.number }}
+  group: workflow-check-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   check:
