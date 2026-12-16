@@ -1,3 +1,5 @@
+# Purpose: Validate inbox messages, status and registry JSON.
+# State: live
 name: validate-inbox
 on:
   push:
