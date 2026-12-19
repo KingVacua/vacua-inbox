@@ -3,9 +3,9 @@
 name: validate-inbox
 on:
   push:
-    paths: ['inbox/**', 'status/**', 'registry/**', 'schema/**']
+    paths: ['inbox/**', 'status/**', 'registry/**', 'schema/**', 'scripts/validate_inbox.py']
   pull_request:
-    paths: ['inbox/**', 'status/**', 'registry/**', 'schema/**']
+    paths: ['inbox/**', 'status/**', 'registry/**', 'schema/**', 'scripts/validate_inbox.py']
 permissions:
   contents: read
 
@@ -20,31 +20,5 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
           persist-credentials: false
-      - run: pip install jsonschema==4.26.0
       - name: Validate messages and JSON
-        run: |
-          python - <<'EOF'
-          import glob
-          import json
-          import sys
-
-          from jsonschema import Draft7Validator
-
-          schema = json.load(open('schema/message.schema.json'))
-          validator = Draft7Validator(schema)
-          checked = 0
-          failed = False
-          for f in sorted(glob.glob('inbox/**/*.json', recursive=True)):
-              checked += 1
-              for err in validator.iter_errors(json.load(open(f))):
-                  print(f"{f}: {err.message}")
-                  failed = True
-          for f in sorted(glob.glob('status/*.json') + glob.glob('registry/*.json')):
-              try:
-                  json.load(open(f))
-              except ValueError as exc:
-                  print(f"{f}: {exc}")
-                  failed = True
-          print(f"checked {checked} message file(s)")
-          sys.exit(1 if failed else 0)
-          EOF
+        run: python3 scripts/validate_inbox.py
