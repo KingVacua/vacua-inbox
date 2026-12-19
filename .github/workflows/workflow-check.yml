@@ -1,12 +1,35 @@
-# Purpose: Check workflow files for policy compliance.
+# Purpose: Check workflow files and run the test suite on code changes.
 # State: live
 name: workflow-check
 on:
+  workflow_dispatch:
   pull_request:
-    paths: ['.github/workflows/**']
+    paths:
+      - '.github/workflows/**'
+      - '.github/workflows/workflow-check.yml'
+      - 'scripts/**'
+      - 'hooks/**'
+      - 'tests/**'
+      - 'install.sh'
+      - 'inbox/**'
+      - 'status/**'
+      - 'registry/**'
+      - 'schema/**'
+      - '.pre-push-audit.conf.example'
   push:
     branches: [main]
-    paths: ['.github/workflows/**']
+    paths:
+      - '.github/workflows/**'
+      - '.github/workflows/workflow-check.yml'
+      - 'scripts/**'
+      - 'hooks/**'
+      - 'tests/**'
+      - 'install.sh'
+      - 'inbox/**'
+      - 'status/**'
+      - 'registry/**'
+      - 'schema/**'
+      - '.pre-push-audit.conf.example'
 permissions:
   contents: read
 concurrency:
@@ -15,7 +38,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
@@ -25,4 +48,6 @@ jobs:
           python-version: '3.12'
       - run: pip install pyyaml==6.0.2
       - name: Check every workflow file
-        run: python scripts/check_workflows.py
+        run: python3 scripts/check_workflows.py
+      - name: Run the test suite
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
