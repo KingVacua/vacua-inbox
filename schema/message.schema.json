@@ -2,16 +2,43 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Vacua inbox message",
   "type": "object",
+  "additionalProperties": false,
   "required": ["id", "from", "to", "type", "subject", "body", "status", "created"],
   "properties": {
-    "id": {"type": "string"},
-    "from": {"type": "string"},
-    "to": {"type": "string"},
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "from": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,32}$"
+    },
+    "to": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,32}$"
+    },
     "type": {"enum": ["info", "request", "change-notice", "alert", "handoff"]},
-    "subject": {"type": "string"},
-    "body": {"type": "string"},
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
     "status": {"enum": ["unread", "read", "archived"]},
     "created": {"type": "string", "format": "date-time"},
-    "refs": {"type": "array", "items": {"type": "string"}}
+    "refs": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^[A-Za-z0-9._/-]+$"
+      }
+    }
   }
 }
