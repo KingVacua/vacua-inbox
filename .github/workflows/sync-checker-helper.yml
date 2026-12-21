@@ -1,0 +1,41 @@
+name: sync checker helper
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: sync/shared-checker-2026-12-21
+          persist-credentials: false
+      - name: Sync canonical checker and related tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          python3 - <<'PY'
+          import urllib.request
+          from pathlib import Path
+          canonical = urllib.request.urlopen("https://raw.githubusercontent.com/KingVacua/pre-push-audit/main/scripts/check_workflows.py", timeout=30).read()
+          Path("scripts/check_workflows.py").write_bytes(canonical)
+
+          def replace(path, old, new):
+              p = Path(path)
+              s = p.read_text(encoding="utf-8")
+              assert old in s, (path, old)
+              p.write_text(s.replace(old, new, 1), encoding="utf-8")
+
+          replace(".github/workflows/workflow-check.yml", "run: python3 scripts/check_workflows.py\n", "run: python3 scripts/check_workflows.py .\n")
+          replace("tests/test_workflow_check.py", "CHECKER_COMMAND = 'python3 scripts/check_workflows.py'", "CHECKER_COMMAND = 'python3 scripts/check_workflows.py .'")
+          PY
+          git config user.name KingVacua
+          git config user.email KingVacua@users.noreply.github.com
+          git add scripts/check_workflows.py tests/test_workflow_check.py .github/workflows/workflow-check.yml
+          git commit -q -m "Sync shared workflow checker with canonical"
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git push origin HEAD:sync/shared-checker-2026-12-21
