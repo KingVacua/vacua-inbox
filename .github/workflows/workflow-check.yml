@@ -48,6 +48,6 @@ jobs:
           python-version: '3.12'
       - run: pip install pyyaml==6.0.2
       - name: Check every workflow file
-        run: python3 scripts/check_workflows.py
+        run: python3 scripts/check_workflows.py .
       - name: Run the test suite
         run: python3 -m unittest discover -s tests -p 'test_*.py'

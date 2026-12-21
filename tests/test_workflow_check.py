@@ -22,7 +22,7 @@ REQUIRED_PATHS = {
     'schema/**',
     '.pre-push-audit.conf.example',
 }
-CHECKER_COMMAND = 'python3 scripts/check_workflows.py'
+CHECKER_COMMAND = 'python3 scripts/check_workflows.py .'
 TEST_COMMAND = "python3 -m unittest discover -s tests -p 'test_*.py'"
 
 
