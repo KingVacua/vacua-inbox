@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: validate-inbox-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   validate:
