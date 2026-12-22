@@ -33,7 +33,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: workflow-check-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   check:
