@@ -38,6 +38,13 @@ class WorkflowCheckConfigTests(unittest.TestCase):
         self.assertIn('workflow_dispatch', on)
         for event in ('pull_request', 'push'):
             self.assertIn(event, on)
+            if event == 'pull_request':
+                node = on[event]
+                self.assertFalse(
+                    isinstance(node, dict) and ('paths' in node or 'paths-ignore' in node),
+                    'pull_request must run on every pull request so the required check reports',
+                )
+                continue
             paths = on[event].get('paths')
             self.assertIsInstance(paths, list)
             missing = REQUIRED_PATHS - set(paths)

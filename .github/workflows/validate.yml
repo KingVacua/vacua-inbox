@@ -5,7 +5,6 @@ on:
   push:
     paths: ['inbox/**', 'status/**', 'registry/**', 'schema/**', 'scripts/validate_inbox.py']
   pull_request:
-    paths: ['inbox/**', 'status/**', 'registry/**', 'schema/**', 'scripts/validate_inbox.py']
 permissions:
   contents: read
 
