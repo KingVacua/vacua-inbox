@@ -23,3 +23,13 @@ Evidence: run 49691754159 (workflow `workflow checker`, job `check`, step `Check
 Fix: in each of the three repositories, the canonical `scripts/self_check.py` was copied verbatim over `.github/self-check/self_check.py`, and `.github/workflows/self-check.yml` was re-rendered from the canonical template with the two cron lines that repository already used (Orca: `9-54/15 * * * *` and `7 4 1 * *`; VacuaInterval and automations: `9,24,39,54 * * * *` and `8 4 1 * *`). The canonical file was not changed. One PR per repository (Orca #27, VacuaInterval #73, automations #19) was opened, passed every check, and was merged. With the copies in line, P22 reported 0 findings and the next workflow checker run on main passed.
 
 Rule (K-11): when the canonical `scripts/self_check.py` changes, copy it to every repository's `.github/self-check/self_check.py` and re-render every `.github/workflows/self-check.yml` from the new canonical template in the same change, keeping each repository's own cron lines. Never edit the canonical file to match an old copy, and never weaken the comparison to hide a stale copy.
+
+## 2026-12-25 - concurrency group keyed on the commit id cancelled nothing (K-12) - vacua-inbox
+
+Cause (K-12): `validate.yml` and `workflow-check.yml` set `group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}` with `cancel-in-progress: true`. Each new commit makes a new group, so a new push never cancels the stale run for the same pull request, and old runs keep burning minutes. P74 (K-90) asks for the commit id only when `cancel-in-progress` is true, so this shape passed the guard and looked like cancellation was configured.
+
+Evidence: the two workflow files on `main` at 2026-12-25 showed the sha group with `cancel-in-progress: true`; their jobs declare only `contents: read`, so cancellation cannot interrupt a write.
+
+Fix: both workflows now use `group: ${{ github.workflow }}-${{ github.ref }}` with `cancel-in-progress: ${{ github.event_name == 'pull_request' }}`: a new pull request push cancels the stale run on the same ref, and a push to `main` never cancels a run. All jobs, checks, path filters and timeouts stay unchanged.
+
+Rule (K-12): cancel stale runs with a workflow-and-ref group and cancel only on `pull_request`; never put `github.sha` in the group together with `cancel-in-progress: true`, and never cancel a required check on `main`. Run `python3 scripts/check_workflows.py .`, `python3 -m unittest discover -s tests -p 'test_*.py'` and the canonical `scripts/check_all.py` against this checkout after changing a concurrency block.
